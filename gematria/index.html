@@ -1,0 +1,64 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>סוד השם | מחשבון גימטריה</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091323;color:#fff6df;font:17px/1.6 Arial,sans-serif;text-align:center}main{max-width:940px;margin:auto;padding:0 18px 60px}header{position:relative;overflow:hidden;padding:45px 12px 85px;background:radial-gradient(ellipse at 50% 115%,#875b3d,#213553 43%,#091323 80%)}svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}h1,h2,strong{font-family:"Times New Roman",serif;margin:0;color:#ffe0a0}h1{font-size:clamp(54px,8vw,84px);line-height:1.2}header div{position:relative;font-size:19px}small,summary{color:#c1cad9}form,article,section{background:linear-gradient(120deg,#182842,#101c30);border:1px solid #aa885d80;border-radius:21px;padding:24px;overflow-wrap:anywhere}form{position:relative;margin:-52px auto 22px;box-shadow:0 16px 40px #0003}label{text-align:right;display:block;color:#f6dca7}input,button{font:inherit;border-radius:11px;padding:11px 15px;width:100%;min-width:0}input{background:#0a1528;color:white;border:1px solid #465573;margin-top:6px}button{cursor:pointer;font-weight:bold;color:#35210e;background:linear-gradient(115deg,#d99d45,#ffe5a2,#e6b45c);border:1px solid #f6d38a}button:hover{filter:brightness(1.13)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end}.cards{align-items:stretch}article:last-child{border-color:#d5a655;background:linear-gradient(145deg,#3b322b,#151e31)}strong{display:block;font-size:52px;line-height:1.3}span{display:inline-block;padding:3px 10px;background:#253953;border-radius:20px;margin:4px;font-size:15px}span.ex{color:#ffdf97;background:#453927}section{margin:20px auto}h2{font-size:32px}nav button{width:auto;margin:6px 2px;font-size:15px;padding:6px 14px}button[aria-pressed=false]{background:transparent;color:#e8cf9e;border-color:#78674f}p{max-width:660px;margin:14px auto 0;font-size:19px;line-height:1.85}summary{cursor:pointer}#error{color:#ffc4ae}details{margin:20px auto;max-width:620px}#sample{font-size:14px;color:#c0cbdb;margin-bottom:8px}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:10px}form,article,section{padding:16px}header{padding-top:28px}header div{font-size:16px}strong{font-size:42px}nav button{padding:6px 10px}}
+</style>
+<header><svg id="sky" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice"></svg>
+<div style="color:#f5c875;font-size:30px">─── ✧ ☾ ✧ ───</div><h1 style="position:relative">סוד השם</h1><div>מחשבון גימטריה שמגלה את הסיפור שבשם שלך</div></header>
+<main><form id="calc"><div class="grid"><label>שם פרטי<input id="first" maxlength="40" placeholder="למשל דוד" required></label><label>שם משפחה<input id="last" maxlength="40" placeholder="למשל כהן" required></label><button>✦ &nbsp; גלו את הסיפור שלי</button></div><div role="alert" id="error"></div></form>
+<div id="sample">דוגמה לחישוב · דוד כהן</div><div id="results" aria-live="polite"><div class="grid cards" id="cards"></div>
+<section><h2>הסיפור של <b id="who"></b></h2><nav id="styles"></nav><p id="tale"></p></section></div>
+<details><summary>איך מחושבים הערכים ונבחרות המילים?</summary>בגימטריה רגילה א–ט שוות 1–9, י–צ שוות 10–90 בקפיצות של עשר, וק–ת שוות 100–400 בקפיצות של מאה. אותיות סופיות שוות לאותיות הרגילות. ניקוד ורווחים אינם נספרים. לכל שם מוצגות עד שלוש התאמות מהמאגר. בזהב מופיעות מילים או צמדי מילים בערך זהה. בכחול מוצגות מילים עם אותה ספרה לאחר חיבור חוזר של הספרות, למשל 14 ו־23 מצטמצמים ל־5.</details><small>החישוב נעשה בדפדפן שלך בלבד · הסיפורים נכתבו לשם הנאה</small></main>
+<script>
+
+const V={א:1,ב:2,ג:3,ד:4,ה:5,ו:6,ז:7,ח:8,ט:9,י:10,כ:20,ך:20,ל:30,מ:40,ם:40,נ:50,ן:50,ס:60,ע:70,פ:80,ף:80,צ:90,ץ:90,ק:100,ר:200,ש:300,ת:400};
+const WORDS=("אור אהבה שלום חכמה אמת חיים כוח תקווה אמונה שמחה ברכה אומץ נאמנות חסד עוז שלווה יופי ים הר שמש ירח כוכב דרך בית לב נשמה חלום גשר מפתח שער יער מעיין רוח אש מים אדמה זהב כתר חרב מגן שיר מנגינה פרח עץ שורש כנף ציפור נשר אריה צדק כבוד הוד נצח זיכרון סוד מסע הרפתקה אושר נדיבות סבלנות ענווה הארה שקט חופש יצירה אחדות ידידות משפחה בריאות שפע הצלחה גבורה רחמים תפילה נס פלא זמן מקום ראשית ניצוץ סער גל חוף מדבר נחל אבן יהלום פנינה יד חי טוב אחד חן מזל עין גן יין דבש חלב חיטה גפן תאנה רימון זית תמר ארז אלון הדס כלנית שושנה ורד יסמין רקפת ברוש ניצן עלה נוף שדה כרם עמק פסגה שביל אופק שחר בוקר זריחה שקיעה לילה טל גשם ענן קשת ברק שלג רקיע שמים לבנה חמה נר להבה ניצוץ זוהר נוגה הילה קרן אוצר כסף נחושת ספיר אודם מרגלית עוגן מפרש ספינה מצפן מפה חידה אות ספר מגילה אגדה קול צליל פעמון ניגון מחול ציור צבע חוט בד משי דלת חלון חצר מגדל ארמון מעגל מרחב מרגוע נחמה תבונה דעת בינה חוכמה חירות דרור נדיבות חיבוק חיוך צחוק ניצחון חלומות תקוה פלאים מתנה ברית עוצמה כוונה בחירה גיל שמחה רעות יחד חיבור קסם מנוחה דמיון השראה תגלית סקרנות הבטחה התחדשות").split(" ");
+const val=w=>[...w].reduce((s,c)=>s+(V[c]||0),0);
+const red=n=>{while(n>9)n=String(n).split("").reduce((a,b)=>a+ +b,0);return n};
+const clean=s=>[...s].filter(c=>V[c]).join("");
+const TABLE=[...new Set(WORDS)].map(w=>({w,v:val(w)}));
+const $=id=>document.getElementById(id);
+
+let sky=''
+for(let i=1;i<200;i++)sky+='<circle fill="#ffd787" cx="'+i*97%1200+'" cy="'+i*i*13%280+'" r="'+(i%5===0?1.5:.65)+'"/>'
+for(let side of ['','translate(1200 0) scale(-1 1)']){
+sky+='<g transform="'+side+'">'
+for(let j=0;j<4;j++){
+let d='M0 340 '
+for(let x=0;x<=650;x+=5)d+='L'+x+' '+(145+j*33+x*.24+18*Math.sin(x/50+j*2)+5*Math.cos(x/14+j)+3*Math.sin(x*5))+' '
+sky+='<path d="'+d+'V350Z" fill="'+['#36425a','#24344d','#17263d','#091323'][j]+'" stroke="#dca958" stroke-width=".7"/>'
+}
+sky+='</g>'}
+$('sky').innerHTML=sky
+function matches(n,name){
+const pool=TABLE.filter(x=>x.w!==clean(name))
+const exact=pool.filter(x=>x.v===n).map(x=>x.w)
+if(!exact.length)for(const a of pool)for(const b of pool)if(a.v<b.v&&a.v+b.v===n&&exact.length<3)exact.push(a.w+' + '+b.w)
+return exact.length?exact.slice(0,3):pool.filter(x=>red(x.v)===red(n)).sort((a,b)=>Math.abs(a.v-n)-Math.abs(b.v-n)).slice(0,3).map(x=>x.w)
+}
+function show(f,l){
+const full=f+' '+l,words=[]
+$('who').textContent=full
+$('cards').innerHTML=[f,l,full].map((s,i)=>{
+const n=val(s),list=matches(n,s),ex=val(list[0])===n
+words.push(list[0])
+return '<article>'+['שם פרטי','שם משפחה','שם מלא'][i]+' · '+s+'<strong>'+n+'</strong><small>'+(ex?'ערך זהה':'צמצום משותף ל־'+red(n))+'</small><br>'+list.map(w=>'<span class="'+(ex?'ex':'')+'">'+w+(ex?'':' · '+val(w))+'</span>').join('')+'</article>'
+}).join('')
+const [a,b,c]=words.map(w=>'״'+w.replace(' + ',' ו')+'״'),x=val(f),y=val(l),z=x+y
+const stories=[
+'בשוק הלילה ניצב דוכן שמכר דקות אבודות. על שעון אחד נחרט השם '+full+'. המחוג הקטן הצביע על '+a+' והגדול על '+b+'. כשהשעון צלצל בפעם ה־'+red(z)+', חזרה לרחוב דקה שנעלמה לפני שנים. היה בה בדיוק די זמן לסבתא להשלים את הלחישה שנקטעה בסוף ההקלטה הישנה. היא אמרה '+c+'. מאז, בכל פעם שהמילים האלה נשמעות בבית, כל השעונים עוצרים לרגע כדי להקשיב.',
+'מעטפה ממוענת אל '+full+' נמצאה בתיבה '+x+' בתחנה נטושה. בפנים היו כרטיס לרכבת '+y+' ופתק שעליו נכתב '+a+'. הכרטיסן הפך את הפתק מול החלון. בזכוכית השתקף דווקא '+b+'. ״אז יש לנו עוד נוסע״, לחש. במושב '+z+' חיכה ילד עם אותה מעטפה בדיוק. בכתב יד ילדותי נכתב עליה '+c+'. התאריך היה מחר, והילד כבר ידע איך יסתיים המסע.',
+'יומן החללית, יום '+z+'. אחרי '+x+' ימים של שקט הגיע מכוכב הלכת הכחול אות קצר שפירושו '+a+'. כעבור '+y+' ימים הגיע השני, '+b+'. מחשב הסיפון חיבר את שני האותות והקריא בקול מוכר את השם '+full+'. לפתע נדלקו על פני הכוכב אורות שיצרו את הכיתוב '+c+'. זו הייתה סיסמת הכניסה לחללית. מישהו שם למטה בנה לה אחות.'
+]
+function select(i){$('tale').textContent=stories[i];[...$('styles').children].forEach((el,j)=>el.setAttribute('aria-pressed',i===j))}
+$('styles').replaceChildren(...['אגדה','תעלומה','מדע בדיוני'].map((s,i)=>{const el=document.createElement('button');el.textContent=s;el.onclick=()=>select(i);return el}))
+select(0)
+}
+$('calc').onsubmit=e=>{
+e.preventDefault()
+const names=[$('first'),$('last')].map(el=>el.value.normalize('NFD').replace(/[\u0591-\u05bd\u05bf\u05c1-\u05c7]/g,'').trim())
+if(names.some(s=>!clean(s)||/[^א-ת ׳״'־"-]/.test(s))){$('error').textContent='יש להזין את שני השמות באותיות עבריות בלבד';return}
+$('error').textContent='';$('sample').hidden=true;show(...names);$('results').scrollIntoView({block:'nearest'})
+}
+show('דוד','כהן')
+</script></html>
