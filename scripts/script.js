@@ -470,9 +470,59 @@ function toggleTheme() {
   toast(next === "dark" ? "Dark mode on" : "Light mode on");
 }
 
+/* ---------- Sounds ---------- */
+
+// Every key has its own sound: digits play a rising musical scale,
+// operators and functions each get their own pitch and tone type.
+const DIGIT_NOTES = [261.63, 293.66, 329.63, 349.23, 392.0, 440.0, 493.88, 523.25, 587.33, 659.25]; // C4 … E5
+const OP_SOUNDS = {
+  "+": { freq: 698.46, type: "triangle" },
+  "-": { freq: 622.25, type: "triangle" },
+  "*": { freq: 783.99, type: "square", volume: 0.07 },
+  "/": { freq: 554.37, type: "square", volume: 0.07 },
+};
+const ACTION_SOUNDS = {
+  clear: { freq: 130.81, type: "sawtooth", volume: 0.08, duration: 0.25 },
+  backspace: { freq: 196.0, type: "sawtooth", volume: 0.07 },
+  percent: { freq: 880.0, type: "sine" },
+  negate: { freq: 466.16, type: "sine" },
+  decimal: { freq: 1046.5, type: "sine", duration: 0.08 },
+  equals: { freq: 523.25, type: "sine", chord: [659.25, 783.99], duration: 0.35 },
+};
+
+let audioCtx;
+function playTone(freq, { type = "sine", duration = 0.15, volume = 0.15 } = {}) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const now = audioCtx.currentTime;
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  } catch { /* no audio available, the calculator still works */ }
+}
+
+function playKeySound(key) {
+  let sound;
+  if (key.dataset.digit !== undefined) sound = { freq: DIGIT_NOTES[Number(key.dataset.digit)] };
+  else if (key.dataset.op) sound = OP_SOUNDS[key.dataset.op];
+  else sound = ACTION_SOUNDS[key.dataset.action];
+  if (!sound) return;
+  playTone(sound.freq, sound);
+  (sound.chord || []).forEach((f) => playTone(f, sound));
+}
+
 /* ---------- Input wiring ---------- */
 
 function press(key) {
+  playKeySound(key);
   if (key.dataset.digit !== undefined) return inputDigit(key.dataset.digit);
   if (key.dataset.op) return inputOperator(key.dataset.op);
   switch (key.dataset.action) {
